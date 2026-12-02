@@ -28,6 +28,10 @@
             <x-form-builder::inputs.textarea :field="$field" />
             @break
 
+        @case(InputType::Date)
+            <x-form-builder::inputs.date :field="$field" />
+            @break
+
         @default
             <x-form-builder::inputs.input :field="$field" />
     @endswitch
