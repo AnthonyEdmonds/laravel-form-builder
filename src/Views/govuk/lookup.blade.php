@@ -14,7 +14,7 @@
             >
                 @foreach($columns as $column)
                     <x-govuk::table-column label="{{ $column }}">
-                        ~column
+                        ~{{ $column }}
                     </x-govuk::table-column>
                 @endforeach
 
@@ -23,7 +23,7 @@
                         :action="$selectLink"
                         method="POST"
                     >
-                        <input type="hidden" value="~key" />
+                        <input type="hidden" name="{{ $attribute }}" value="~index" />
                         <x-govuk::button as-link>{{ $selectLabel }}</x-govuk::buttona>
                     </x-govuk::form>
                 </x-govuk::table-column>

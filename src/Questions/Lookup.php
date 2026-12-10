@@ -7,6 +7,7 @@ use AnthonyEdmonds\LaravelFormBuilder\Items\Question;
 use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Session;
 
 abstract class Lookup extends Question
@@ -20,11 +21,7 @@ abstract class Lookup extends Question
     /** @returns string[] A list of fields which can be searched by */
     abstract public function searchableFields(): array;
 
-    /**
-     * Provide results in [[label => value, ...], ...] format
-     * Results must contain a "key" index for selection purposes
-     * @returns array[] A list of search results
-     */
+    /** @returns array[] A list of search results in [$key => [label => value, ...], ...] format */
     abstract public function search(string $term): array;
 
     /** @returns string The title for the page */
@@ -33,13 +30,20 @@ abstract class Lookup extends Question
     /** @returns string The attribute on the model the looked up value is stored against */
     abstract public function attribute(): string;
 
+    // Fields
+    /** @returns string The label for the search input */
+    public function searchLabel(): string
+    {
+        return 'What would you like to search for?';
+    }
+
     public function fields(): array
     {
         return [
             Field::input(
                 $this->attribute(),
-                'What would you like to search for?',
-            ),
+                $this->searchLabel(),
+            )->setWidth(20),
         ];
     }
 
@@ -58,8 +62,10 @@ abstract class Lookup extends Question
     {
         Session::flash(
             self::SESSION_KEY,
-            $formRequest->input('term'),
+            $formRequest->input($this->attribute()),
         );
+
+        Request::flash();
     }
 
     // Show
@@ -80,20 +86,28 @@ abstract class Lookup extends Question
 
     public function show(): View
     {
-        $this->term = Session::get(self::SESSION_KEY) ?? null;
+        $attribute = $this->attribute();
+
+        $this->term = Session::get(self::SESSION_KEY)
+            ?? $this->form->model->rawAnswer($attribute)
+            ?? '';
+
         if (empty($this->term) === false) {
             $this->results = $this->search($this->term);
         }
 
         return parent::show()->with([
-            'columns' => array_keys($this->results[0] ?? []),
+            'attribute' => $attribute,
+            'columns' => array_keys(
+                array_first($this->results) ?? [],
+            ),
             'results' => $this->results,
             'searchableFields' => $this->searchableFields(),
             'selectLabel' => $this->selectLabel(),
             'selectLink' => route('forms.task.questions.lookup.select', [
-                $this->form,
-                $this->task,
-                $this,
+                $this->form::key(),
+                $this->task::key(),
+                static::key(),
             ]),
             'term' => $this->term,
         ]);
