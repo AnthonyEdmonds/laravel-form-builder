@@ -31,6 +31,7 @@ class SubmitTest extends TestCase
         $this->model->birthday = '2025-12-12';
         $this->model->colour = 'green';
         $this->model->files->add($this->makeFile());
+        $this->model->lookup = 'Blah';
 
         $this->form = new MyForm($this->model);
     }

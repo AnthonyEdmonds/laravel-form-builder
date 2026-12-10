@@ -44,6 +44,7 @@ class IsInProgressTest extends TestCase
         $this->model->birthday = Carbon::now();
         $this->model->name = 'Potato';
         $this->model->files->add($this->makeFile());
+        $this->model->lookup = 'Blah';
 
         $this->assertFalse(
             $this->task->isInProgress(),

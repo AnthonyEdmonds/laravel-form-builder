@@ -5,6 +5,7 @@ namespace AnthonyEdmonds\LaravelFormBuilder;
 use AnthonyEdmonds\LaravelFormBuilder\Controllers\ConfirmationController;
 use AnthonyEdmonds\LaravelFormBuilder\Controllers\FileController;
 use AnthonyEdmonds\LaravelFormBuilder\Controllers\FormController;
+use AnthonyEdmonds\LaravelFormBuilder\Controllers\LookupController;
 use AnthonyEdmonds\LaravelFormBuilder\Controllers\QuestionController;
 use AnthonyEdmonds\LaravelFormBuilder\Controllers\ResumeController;
 use AnthonyEdmonds\LaravelFormBuilder\Controllers\StartController;
@@ -98,6 +99,13 @@ class LaravelFormBuilderServiceProvider extends ServiceProvider
                                         ->group(function () {
                                             Route::get('/', 'show')->name('show');
                                             Route::delete('/', 'remove')->name('remove');
+                                        });
+
+                                    Route::prefix('/lookup')
+                                        ->name('lookup.')
+                                        ->controller(LookupController::class)
+                                        ->group(function () {
+                                            Route::post('/search', 'search')->name('search');
                                         });
                                 });
                         });
