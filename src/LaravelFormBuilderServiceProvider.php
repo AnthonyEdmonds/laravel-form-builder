@@ -105,7 +105,7 @@ class LaravelFormBuilderServiceProvider extends ServiceProvider
                                         ->name('lookup.')
                                         ->controller(LookupController::class)
                                         ->group(function () {
-                                            Route::post('/select', 'select')->name('select');
+                                            Route::post('/search', 'search')->name('search');
                                         });
                                 });
                         });

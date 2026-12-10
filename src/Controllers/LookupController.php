@@ -8,12 +8,14 @@ use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Session;
 
 class LookupController extends Controller
 {
     use AuthorizesRequests;
 
-    public function select(
+    public function search(
         FormRequest $request,
         string $formKey,
         string $taskKey,
@@ -26,6 +28,14 @@ class LookupController extends Controller
             ->task($taskKey)
             ->question($questionKey);
 
-        return $question->select($request);
+        app($question->searchFormRequest());
+
+        Session::flash(
+            $question::SESSION_KEY,
+            $request->input('term'),
+        );
+
+        return Redirect::to($question->route())
+            ->withInput();
     }
 }

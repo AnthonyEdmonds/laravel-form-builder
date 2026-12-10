@@ -2,12 +2,10 @@
 
 namespace AnthonyEdmonds\LaravelFormBuilder\Questions;
 
+use AnthonyEdmonds\LaravelFormBuilder\FormRequests\LookupRequest;
 use AnthonyEdmonds\LaravelFormBuilder\Helpers\Field;
 use AnthonyEdmonds\LaravelFormBuilder\Items\Question;
 use Illuminate\Contracts\View\View;
-use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Session;
 
 abstract class Lookup extends Question
@@ -30,7 +28,7 @@ abstract class Lookup extends Question
     /** @returns string The attribute on the model the looked up value is stored against */
     abstract public function attribute(): string;
 
-    // Fields
+    // Search
     /** @returns string The label for the search input */
     public function searchLabel(): string
     {
@@ -41,9 +39,11 @@ abstract class Lookup extends Question
     {
         return [
             Field::input(
-                $this->attribute(),
+                'term',
                 $this->searchLabel(),
-            )->setWidth(20),
+            )
+                ->setAttribute($this->attribute())
+                ->setWidth(20),
         ];
     }
 
@@ -52,20 +52,24 @@ abstract class Lookup extends Question
         return true;
     }
 
+    public function searchFormRequest(): string
+    {
+        return LookupRequest::class;
+    }
+
     // Save
     public function saveLabel(): string
     {
         return 'Search';
     }
 
-    public function applySave(FormRequest $formRequest): void
+    public function saveRoute(): string
     {
-        Session::flash(
-            self::SESSION_KEY,
-            $formRequest->input($this->attribute()),
-        );
-
-        Request::flash();
+        return route('forms.task.questions.lookup.search', [
+            $this->form::key(),
+            $this->task::key(),
+            static::key(),
+        ]);
     }
 
     // Show
@@ -104,7 +108,7 @@ abstract class Lookup extends Question
             'results' => $this->results,
             'searchableFields' => $this->searchableFields(),
             'selectLabel' => $this->selectLabel(),
-            'selectLink' => route('forms.task.questions.lookup.select', [
+            'selectLink' => route('forms.task.questions.save', [
                 $this->form::key(),
                 $this->task::key(),
                 static::key(),
@@ -113,22 +117,8 @@ abstract class Lookup extends Question
         ]);
     }
 
-    // Select result
     public function selectLabel(): string
     {
         return 'Select';
-    }
-
-    public function select(FormRequest $request): RedirectResponse
-    {
-        $this->applySelect($request);
-
-        return $this->task->nextItem(static::key());
-    }
-
-    public function applySelect(FormRequest $request): void
-    {
-        $attribute = $this->attribute();
-        $this->form->model->$attribute = $request->input($attribute);
     }
 }
