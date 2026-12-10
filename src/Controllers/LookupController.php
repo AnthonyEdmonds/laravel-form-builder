@@ -32,7 +32,7 @@ class LookupController extends Controller
 
         Session::flash(
             $question::SESSION_KEY,
-            $request->input('term'),
+            $request->input($question->attribute()),
         );
 
         return Redirect::to($question->route())

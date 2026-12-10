@@ -39,17 +39,10 @@ abstract class Lookup extends Question
     {
         return [
             Field::input(
-                'term',
+                $this->attribute(),
                 $this->searchLabel(),
-            )
-                ->setAttribute($this->attribute())
-                ->setWidth(20),
+            )->setWidth(20),
         ];
-    }
-
-    public function loopingIsEnabled(): bool
-    {
-        return true;
     }
 
     public function searchFormRequest(): string

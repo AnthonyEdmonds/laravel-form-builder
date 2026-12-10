@@ -24,7 +24,7 @@
                         method="POST"
                     >
                         <input type="hidden" name="{{ $attribute }}" value="~index" />
-                        <x-govuk::button as-link>{{ $selectLabel }}</x-govuk::buttona>
+                        <x-govuk::button as-link>{{ $selectLabel }}</x-govuk::button>
                     </x-govuk::form>
                 </x-govuk::table-column>
             </x-govuk::table>

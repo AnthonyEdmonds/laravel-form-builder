@@ -9,7 +9,7 @@ class LookupRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'term' => [
+            '*' => [
                 'required',
                 'string',
             ],
