@@ -23,6 +23,7 @@ return new class extends Migration {
             $table->dateTime('birthday')->nullable();
             $table->string('colour')->nullable();
             $table->text('files')->default('[]');
+            $table->string('lookup')->nullable();
         });
     }
 

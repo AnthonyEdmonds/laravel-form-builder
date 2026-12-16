@@ -24,6 +24,7 @@ class MyTask extends Task
             AgeQuestion::class,
             BirthdayQuestion::class,
             UploadFilesQuestion::class,
+            LookupQuestion::class,
         ];
     }
 

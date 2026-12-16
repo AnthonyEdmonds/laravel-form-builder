@@ -36,12 +36,12 @@ class CheckQuestionStatusesTest extends TestCase
         $statuses = $this->task->getQuestionStatuses();
 
         $this->assertEquals(
-            3,
+            4,
             $statuses[State::NotYetStarted->name],
         );
 
         $this->assertEquals(
-            3,
+            4,
             $statuses['total'],
         );
     }

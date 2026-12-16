@@ -20,6 +20,7 @@ class SubmitIsValidTest extends TestCase
         $this->model->age = 3;
         $this->model->birthday = '2025-12-12';
         $this->model->colour = 'green';
+        $this->model->lookup = 'Blah';
         $this->model->files->add($this->makeFile());
     }
 

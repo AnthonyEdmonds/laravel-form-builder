@@ -22,6 +22,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property bool $draft_is_valid
  * @property TestFileStore $files
  * @property int $id
+ * @property ?string $lookup
  * @property ?string $name
  * @property bool $not_required
  * @property bool $submit_is_valid
@@ -38,6 +39,7 @@ class MyModel extends Model implements UsesForm, Authenticatable
         'can_access',
         'colour',
         'draft_is_valid',
+        'lookup',
         'name',
         'not_required',
         'submit_is_valid',
